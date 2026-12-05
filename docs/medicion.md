@@ -10,7 +10,26 @@
 
 Se mantiene un solo gtag y una configuración de G-FSPZN915CB. Los comandos tempranos se encolan hasta inicializar; la cola normal espera la librería externa. No se crea otro page_view manual ni se modifica el consentimiento. No se vio un gestor de consentimiento en el código; el propietario debe revisar ajustes de la propiedad, medición mejorada y requisitos aplicables antes de activar anuncios o enlazar audiencias.
 
-Los eventos propios no leen datos personales ni incluyen URL de contacto, correos o números. Su page_location usa origen y ruta, sin parámetros. Antes de configurar GA se quitan de la URL los parámetros no reconocidos; se admite únicamente etiquetado aprobado (Google/CPC/pasajeros_sd_quito, contenido ruta/precio/marca) y los identificadores opacos gclid/gbraid/wbraid. No usar utm_term con texto libre o información privada en enlaces. La referencia inicial se reduce al origen. Revisar redacción y URLs de eventos automáticos en DebugView con acceso a la propiedad.
+## Etiquetas comerciales de campaña
+
+La URL del navegador no se modifica. Para GA4 se construye una copia: origen y ruta pública conocida (o /404), más las UTM aprobadas. Se descartan el fragmento y los demás parámetros. La referencia se reduce al origen HTTP(S), conservando así un referido como https://chatgpt.com cuando el navegador lo proporciona. Una visita sin etiquetas no recibe UTM nuevas; una fuente sola no se convierte en tráfico pagado.
+
+El catálogo único está en [lib/campaign-tags.ts](../lib/campaign-tags.ts). Cada etiqueta debe coincidir con un valor aprobado, una sola vez; el medio debe corresponder a la fuente y el contenido y el ID a la campaña. Se ignoran valores libres, repetidos o no aprobados. No se incluyen utm_term ni IDs de clic (gclid, gbraid, wbraid, fbclid) en la copia: su forma no garantiza que sean comerciales. Esto no equivale a certificar atribución automática de Ads; validar el comportamiento de las integraciones de Google en la propiedad antes de usarlas.
+
+| Uso | utm_source | utm_medium | utm_campaign | utm_content opcional |
+| --- | --- | --- | --- | --- |
+| Google Ads existente | google | cpc | pasajeros_sd_quito | ruta, precio o marca |
+| Otra campaña de Google | google | cpc | pasajeros_rutas_ec | ruta |
+| Facebook pagado | facebook | paid_social | pasajeros_rutas_ec | publicacion |
+| Instagram orgánico | instagram | social | descarga_pasajeros | historia |
+| Enlace de WhatsApp | whatsapp | messaging | descarga_pasajeros | mensaje |
+| Radio Colorado / QR | radio_colorado | qr | descarga_pasajeros | afiche |
+| Material con QR sin marca de radio | qr | qr | descarga_pasajeros | afiche |
+| Referido de ChatGPT etiquetado | chatgpt.com | referral, solo si ya viene | no añadir si no viene | — |
+
+Usa minúsculas y guiones bajos para etiquetas propias. Registra una clave descriptiva, un utm_id comercial estable y, si hacen falta, variantes compartidas de contenido. No uses nombres de personas, teléfonos, documentos, correos, direcciones, credenciales o códigos por destinatario. Para ampliar, marketing propone la etiqueta, una persona revisa que sea comercial y desarrollo actualiza el catálogo y publica por el flujo habitual; no se modifica el inicializador de GA4. Los enlaces existentes y sus QR no se reescriben. Ejemplo: ?utm_source=radio_colorado&utm_medium=qr&utm_campaign=descarga_pasajeros&utm_id=ag_descarga&utm_content=afiche.
+
+El filtro cubre los campos page_location y page_referrer de la configuración y los eventos propios. La etiqueta activa de Google lee los parámetros de búsqueda q, s, search, query y keyword directamente de la URL inicial. Si hay alguno, no se carga la etiqueta en esa entrada: la URL se conserva y los eventos propios quedan en cola hasta una navegación interna a otra página sin esos parámetros. Se pierde la vista automática de esa entrada; el sitio no tiene buscador. Para retirar esta precaución, desactivar la búsqueda del sitio en [Medición mejorada](https://support.google.com/analytics/answer/9216061) con acceso autorizado y volver a revisar las solicitudes. No se hicieron cambios en la propiedad. Revisar también [redacción de datos](https://support.google.com/analytics/answer/13544947). No usar parámetros privados en enlaces de campañas. La recepción y atribución en la cuenta son comprobaciones separadas.
 
 En GA4, revisar DebugView y Tiempo real antes de registrar dimensiones como route_id. Comparar visitas a la ruta con sesiones que tuvieron al menos un clic, por canal y dispositivo; no sumar view_route y page_view como visitantes distintos. La prueba de navegador comprueba emisión, no recepción, atribución ni procesamiento en la cuenta.
 
