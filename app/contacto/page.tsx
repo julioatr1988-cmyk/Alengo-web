@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Mail, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { PartnerCta } from "@/components/PartnerCta";
 import { PageHero } from "@/components/PageHero";
@@ -8,21 +8,14 @@ import {
   WHATSAPP_NUMBER,
   WHATSAPP_URL,
   LOCATION_URL,
-  pageTitle,
   site
 } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: pageTitle("Contacto"),
-  description:
-    "Contacta a ALEN GO por WhatsApp, soporte, privacidad o información pública del servicio.",
-  alternates: {
-    canonical: "/contacto"
-  },
-  openGraph: {
-    url: "/contacto"
-  }
-};
+export const metadata = pageMetadata(
+  "/contacto",
+  "Contacto y soporte",
+  "Contacta a ALEN GO por WhatsApp o correo para consultas de pasajeros, soporte, privacidad o información para compañías aliadas."
+);
 
 export default function ContactPage() {
   return (
@@ -41,7 +34,7 @@ export default function ContactPage() {
               label: "WhatsApp",
               value: WHATSAPP_NUMBER,
               href: WHATSAPP_URL,
-              note: "Consultas para choferes y compañías de transporte aliadas."
+              note: "Consultas de pasajeros y de compañías de transporte aliadas."
             },
             {
               icon: Mail,
@@ -67,6 +60,8 @@ export default function ContactPage() {
           ].map(({ icon: Icon, label, value, href, note }) => (
             <a
               className="rounded-lg bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-premium"
+              data-contact-channel={label === "WhatsApp" ? "whatsapp" : label === "Soporte" ? "email" : undefined}
+              data-contact-location="contact_page"
               href={href}
               key={label}
               rel={href.startsWith("http") ? "noreferrer" : undefined}

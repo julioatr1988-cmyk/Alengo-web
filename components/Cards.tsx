@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight, MapPin } from "lucide-react";
+import Link from "next/link";
 
 export function ServiceCard({
   icon: Icon,
@@ -25,11 +26,13 @@ export function ServiceCard({
 export function RouteCard({
   from,
   to,
-  price
+  price,
+  href
 }: {
   from: string;
   to: string;
   price: string;
+  href?: string;
 }) {
   return (
     <article className="group min-w-0 rounded-lg border border-white/20 bg-white p-6 text-brand-navy shadow-premium transition duration-300 hover:-translate-y-1">
@@ -45,14 +48,22 @@ export function RouteCard({
           </h3>
         </div>
         <div className="shrink-0 rounded-lg bg-brand-orange px-4 py-3 text-right text-brand-navy">
-          <p className="text-xs font-black uppercase tracking-[0.14em]">Desde</p>
+          <p className="text-xs font-black uppercase">Tarifa base</p>
           <p className="text-xl font-black">{price}</p>
         </div>
       </div>
-      <div className="mt-7 flex min-w-0 items-center gap-3 border-t border-slate-100 pt-5 text-sm font-bold text-slate-500">
-        <MapPin className="h-4 w-4 shrink-0 text-brand-orange" />
-        <span className="min-w-0">Servicio interprovincial referencial</span>
-        <ArrowRight className="ml-auto h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
+      <div className="mt-5 border-t border-slate-100 pt-2 text-sm font-bold">
+        {href ? (
+          <Link className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600" href={href}>
+            Detalles: {from} – {to}
+            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
+        ) : (
+          <p className="flex min-h-11 items-center gap-2 text-slate-600">
+            <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-orange" />
+            Horarios y cupos en la app
+          </p>
+        )}
       </div>
     </article>
   );

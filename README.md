@@ -1,6 +1,6 @@
 # ALEN GO Landing Website
 
-Production-ready Next.js landing website for `https://alengoapp.com`.
+Production-ready Next.js landing website for `https://www.alengoapp.com`.
 
 ## Tech Stack
 
@@ -37,7 +37,7 @@ through `.nvmrc`, `.node-version`, `package.json`, and `netlify.toml`.
 1. Import this folder as a Next.js project.
 2. Use `npm install` as the install command.
 3. Use `npm run build` as the build command.
-4. Point the production domain to `alengoapp.com`.
+4. Production site: `www.alengoapp.com`. The existing apex domain redirects to it.
 
 `vercel.json` is already included.
 
@@ -51,12 +51,11 @@ through `.nvmrc`, `.node-version`, `package.json`, and `netlify.toml`.
 
 `netlify.toml` is already included.
 
-## Editable Launch Values
+## Site Configuration
 
-Update placeholders in `lib/site.ts`:
+Update the shared values in `lib/site.ts`:
 
-- `GOOGLE_PLAY_URL`
-- `APPLE_STORE_URL`
+- `appDownloadLinks`
 - `WHATSAPP_NUMBER`
 - `WHATSAPP_URL`
 - `SUPPORT_EMAIL`
@@ -64,21 +63,23 @@ Update placeholders in `lib/site.ts`:
 - `LEGAL_COMPANY_NAME`
 - Route prices in `routes`
 
-Also review `.env.example` before deploying. The current app does not require
-environment variables to build, but the file documents the public production URL
-and launch placeholders.
+The site does not require environment variables to build.
 
 ## Public Pages
 
 - `/`
 - `/servicios`
 - `/rutas-y-precios`
+- `/rutas/santo-domingo-quito`
 - `/encomiendas`
 - `/traslados-aeropuerto`
 - `/politica-de-privacidad`
 - `/politica-de-tratamiento-de-datos`
 - `/proteccion-de-datos`
 - `/contacto`
+- `/terminos-de-uso`
+
+`/registroexitoso` is a transactional confirmation excluded from the sitemap.
 
 ## Brand Assets
 

@@ -29,6 +29,8 @@ export function ContactPanel({ compact = false }: { compact?: boolean }) {
             {contactItems.map((item) => (
               <a
                 className="rounded-lg border border-white/20 bg-white/10 p-5 transition hover:-translate-y-0.5 hover:bg-white/20"
+                data-contact-channel={item.label === "WhatsApp" ? "whatsapp" : item.label === "Soporte" ? "email" : undefined}
+                data-contact-location="contact_panel"
                 href={item.href}
                 key={item.label}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}

@@ -3,28 +3,12 @@
 import Link from "next/link";
 import { Home, MessageCircle } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { WHATSAPP_URL } from "@/lib/site";
 
 const supportMessage =
   "Hola ALEN GO, acabo de completar mi registro y necesito ayuda con mi cuenta.";
 const supportUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(supportMessage)}`;
-
-type AnalyticsWindow = Window & {
-  dataLayer?: unknown[];
-  gtag?: (...args: unknown[]) => void;
-};
-
-function trackRegistrationEvent(name: string, parameters: Record<string, string>) {
-  const analyticsWindow = window as AnalyticsWindow;
-
-  if (typeof analyticsWindow.gtag === "function") {
-    analyticsWindow.gtag("event", name, parameters);
-    return;
-  }
-
-  analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-  analyticsWindow.dataLayer.push({ event: name, ...parameters });
-}
 
 export function RegistrationSuccessActions() {
   const pageViewTracked = useRef(false);
@@ -33,7 +17,7 @@ export function RegistrationSuccessActions() {
     if (pageViewTracked.current) return;
 
     pageViewTracked.current = true;
-    trackRegistrationEvent("registration_success_page_view", { source: "app" });
+    trackEvent("registration_success_page_view", { source: "app" });
   }, []);
 
   return (
@@ -51,7 +35,7 @@ export function RegistrationSuccessActions() {
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-brand-navy/15 bg-brand-navy px-5 text-sm font-bold text-white transition duration-200 hover:bg-[#16284f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
         data-registration-action="support"
         href={supportUrl}
-        onClick={() => trackRegistrationEvent("registration_support_click", { source: "app" })}
+        onClick={() => trackEvent("registration_support_click", { source: "app" })}
         rel="noopener noreferrer"
         target="_blank"
       >

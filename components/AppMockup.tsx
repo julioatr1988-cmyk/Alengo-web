@@ -7,6 +7,7 @@ import {
   Navigation,
   ShieldCheck
 } from "lucide-react";
+import { quitoRoute } from "@/lib/site";
 
 export function AppMockup() {
   return (
@@ -22,6 +23,7 @@ export function AppMockup() {
                 alt="ALEN GO"
                 className="h-auto w-28"
                 height={210}
+                sizes="112px"
                 src="/assets/logo-horizontal-light.png"
                 width={1503}
               />
@@ -30,23 +32,20 @@ export function AppMockup() {
               </div>
             </div>
 
-            <p className="mt-8 text-sm font-semibold text-white/60">Reserva actual</p>
-            <h3 className="mt-1 text-2xl font-black tracking-[-0.03em]">
+            <p className="mt-8 text-sm font-semibold text-white/75">Vista ilustrativa de la app</p>
+            <p className="mt-1 text-2xl font-black">
               Santo Domingo
               <span className="mx-2 text-brand-orange">→</span>
               Quito
-            </h3>
+            </p>
 
             <div className="mt-5 rounded-lg bg-white p-4 text-brand-navy shadow-2xl">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-400">
-                    Precio ref.
+                    Tarifa base
                   </p>
-                  <p className="mt-1 text-3xl font-black tracking-[-0.04em]">USD 17</p>
-                </div>
-                <div className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-black text-emerald-700">
-                  Disponible
+                  <p className="mt-1 text-3xl font-black">{quitoRoute.price}</p>
                 </div>
               </div>
               <div className="mt-4 h-2 rounded-full bg-slate-100">
@@ -77,8 +76,8 @@ export function AppMockup() {
                 label: "Horarios disponibles",
                 value: "Consulta en la app"
               },
-              { icon: MapPinned, label: "Ruta confirmada", value: "Interprovincial" },
-              { icon: ShieldCheck, label: "Soporte activo", value: "Viaje seguro" }
+              { icon: MapPinned, label: "Tipo de ruta", value: "Interprovincial" },
+              { icon: ShieldCheck, label: "Verificación", value: "Desde la app" }
             ].map(({ icon: Icon, label, value }) => (
               <div
                 className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-4"
@@ -101,9 +100,9 @@ export function AppMockup() {
                 <MapPin className="h-5 w-5 text-brand-orange" />
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/50">
-                    Estado
+                    Transporte
                   </p>
-                  <p className="text-sm font-black">Conductor aliado asignable</p>
+                  <p className="text-sm font-black">Compañías aliadas</p>
                 </div>
               </div>
             </div>

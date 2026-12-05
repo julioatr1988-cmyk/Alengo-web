@@ -188,7 +188,7 @@ function AppCard({
 function AppPreview({ variant }: { variant: "passenger" | "driver" }) {
   const passengerItems: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Route, label: "Ruta", value: "Santo Domingo → Quito" },
-    { icon: CalendarCheck, label: "Reserva", value: "Asiento disponible" },
+    { icon: CalendarCheck, label: "Reserva", value: "Selección de asiento" },
     { icon: MapPinned, label: "Recogida", value: "Puerta a puerta" }
   ];
   const driverItems: { icon: LucideIcon; label: string; value: string }[] = [
@@ -209,7 +209,7 @@ function AppPreview({ variant }: { variant: "passenger" | "driver" }) {
             </span>
           </div>
           <p className="mt-5 text-xs text-white/55">
-            {variant === "passenger" ? "Tu próximo viaje" : "Operación activa"}
+            Vista ilustrativa
           </p>
           <p className="mt-1 text-sm font-black">
             {variant === "passenger" ? "Reserva en minutos" : "Gestiona desde la app"}

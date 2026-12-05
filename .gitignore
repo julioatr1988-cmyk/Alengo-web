@@ -8,6 +8,7 @@ dist
 *.log
 tsconfig.tsbuildinfo
 alengo.zip
+docs/internal/
 01 - Archivo editable-20260521T195838Z-3-001/
 02 - PNG -20260521T195839Z-3-001/
 03 - PDF-20260521T195841Z-3-001/

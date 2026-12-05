@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { AppDownloadButtons } from "@/components/AppDownloadButtons";
 import { RegistrationSuccessActions } from "@/components/RegistrationSuccessActions";
+import { pageMetadata } from "@/lib/seo";
 import {
   SUPPORT_EMAIL,
   WHATSAPP_NUMBER,
@@ -19,13 +20,7 @@ import {
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "Registro completado | ALEN GO"
-  },
-  description: "Confirmación de registro de usuario en ALEN GO.",
-  alternates: {
-    canonical: "/registroexitoso"
-  },
+  ...pageMetadata("/registroexitoso", "Registro completado", "Confirmación de registro de usuario en ALEN GO."),
   robots: {
     index: false,
     follow: false

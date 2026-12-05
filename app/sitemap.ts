@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/site";
+import { canonicalUrl } from "@/lib/seo";
+import { quitoRoute } from "@/lib/site";
 
 const routes = [
-  "",
+  "/",
   "/servicios",
   "/rutas-y-precios",
+  quitoRoute.href,
   "/encomiendas",
   "/traslados-aeropuerto",
   "/terminos-de-uso",
@@ -15,16 +17,20 @@ const routes = [
 ];
 
 const lastModifiedByRoute: Record<string, string> = {
-  "": "2026-11-21",
+  "/": "2026-12-05",
+  "/servicios": "2026-12-05",
+  "/rutas-y-precios": "2026-12-05",
+  [quitoRoute.href]: "2026-12-05",
+  "/encomiendas": "2026-12-05",
+  "/traslados-aeropuerto": "2026-12-05",
+  "/contacto": "2026-12-05",
   "/politica-de-privacidad": "2026-11-21",
   "/terminos-de-uso": "2026-10-24"
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
-    url: `${site.domain}${route}`,
-    lastModified: new Date(lastModifiedByRoute[route] ?? "2026-05-25"),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.75
+    url: canonicalUrl(route),
+    lastModified: lastModifiedByRoute[route]
   }));
 }

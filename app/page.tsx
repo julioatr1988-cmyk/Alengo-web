@@ -6,11 +6,13 @@ import { AppDownloadSection } from "@/components/AppDownloadSection";
 import { ContactPanel } from "@/components/ContactPanel";
 import { GettingStartedSection } from "@/components/GettingStartedSection";
 import { Hero } from "@/components/Hero";
+import { JsonLd } from "@/components/JsonLd";
 import { IdentitySecuritySection } from "@/components/IdentitySecuritySection";
 import { PartnerCta } from "@/components/PartnerCta";
 import { RouteCard, ServiceCard, TrustBadge } from "@/components/Cards";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ButtonLink } from "@/components/ButtonLink";
+import { pageMetadata, siteSchema } from "@/lib/seo";
 import {
   ROUTE_PRICING_NOTE,
   routes,
@@ -18,9 +20,16 @@ import {
   trustBadges
 } from "@/lib/site";
 
+export const metadata = pageMetadata(
+  "/",
+  "Viajes puerta a puerta en Ecuador",
+  "Reserva tu asiento entre Santo Domingo y Quito o consulta rutas a Los Valles, Manta y Guayaquil. Descarga ALEN GO para pasajeros."
+);
+
 export default function HomePage() {
   return (
     <main>
+      <JsonLd data={siteSchema} />
       <Hero />
       <AppDownloadSection />
 
@@ -86,7 +95,7 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Rutas y precios"
               inverse
-              text="Tarifas de referencia para las rutas principales. La disponibilidad puede variar por horario y compañía aliada."
+              text="Consulta las tarifas base de las rutas principales y revisa los horarios y cupos en la app de pasajeros."
               title="Precios claros antes de reservar"
             />
             <ButtonLink href="/rutas-y-precios" variant="primary">

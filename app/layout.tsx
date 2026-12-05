@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { ContactAnalytics } from "@/components/CommercialAnalytics";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { site } from "@/lib/site";
@@ -17,39 +18,6 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: "ALEN GO",
   manifest: "/manifest.webmanifest",
-  keywords: [
-    "ALEN GO",
-    "transporte Ecuador",
-    "transporte puerta a puerta",
-    "encomiendas Ecuador",
-    "traslados aeropuerto",
-    "Santo Domingo Quito"
-  ],
-  alternates: {
-    canonical: "/"
-  },
-  openGraph: {
-    title: site.title,
-    description: site.description,
-    url: site.domain,
-    siteName: "ALEN GO",
-    locale: "es_EC",
-    type: "website",
-    images: [
-      {
-        url: "/assets/social-preview.jpg",
-        width: 1200,
-        height: 630,
-        alt: "ALEN GO - Transporte puerta a puerta en Ecuador"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-    images: ["/assets/social-preview.jpg"]
-  },
   icons: {
     icon: "/favicon.png",
     apple: "/apple-touch-icon.png"
@@ -66,18 +34,47 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es-EC">
       <body className="min-h-screen antialiased">
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            // No route uses query parameters to render content. Keep only
+            // recognized campaign tags and opaque ad click IDs for attribution.
+            var url = new URL(location.href);
+            var allowedTags = {
+              utm_source: ['google'],
+              utm_medium: ['cpc'],
+              utm_campaign: ['pasajeros_sd_quito'],
+              utm_content: ['ruta', 'precio', 'marca']
+            };
+            var clickIds = /^(gclid|gbraid|wbraid)$/;
+            Array.from(url.searchParams.keys()).forEach(function(key) {
+              var values = url.searchParams.getAll(key);
+              var value = values[0];
+              var allowed = Object.prototype.hasOwnProperty.call(allowedTags, key)
+                && allowedTags[key].includes(value);
+              if (values.length !== 1 || (!allowed && !(clickIds.test(key) && /^[A-Za-z0-9_-]{10,200}$/.test(value)))) {
+                url.searchParams.delete(key);
+              }
+            });
+            url.hash = '';
+            if (url.search !== location.search) {
+              history.replaceState(history.state, '', url.pathname + url.search + location.hash);
+            }
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+            window.gtag('config', '${googleAnalyticsId}', {
+              page_location: url.href,
+              page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+            });
+            (window.alenGoPendingEvents || []).forEach(function(args){window.gtag.apply(window, args);});
+            delete window.alenGoPendingEvents;
+          `}
+        </Script>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
           strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${googleAnalyticsId}');
-          `}
-        </Script>
+        <ContactAnalytics />
         <Navbar />
         {children}
         <Footer />

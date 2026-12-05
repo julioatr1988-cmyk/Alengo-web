@@ -8,6 +8,7 @@ type ButtonLinkProps = {
   icon?: LucideIcon;
   variant?: "primary" | "secondary" | "dark";
   className?: string;
+  contact?: { channel: "whatsapp" | "email"; location: string; appType?: "driver" | "passenger" };
 };
 
 export function ButtonLink({
@@ -15,7 +16,8 @@ export function ButtonLink({
   children,
   icon: Icon,
   variant = "primary",
-  className = ""
+  className = "",
+  contact
 }: ButtonLinkProps) {
   const styles = {
     primary:
@@ -27,7 +29,7 @@ export function ButtonLink({
   };
 
   const baseClasses =
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition duration-200";
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600";
 
   if (!href) {
     return (
@@ -48,6 +50,9 @@ export function ButtonLink({
     return (
       <a
         className={`${baseClasses} ${styles[variant]} ${className}`}
+        data-contact-channel={contact?.channel}
+        data-contact-location={contact?.location}
+        data-contact-app-type={contact?.appType}
         href={href}
         rel="noreferrer"
         target="_blank"

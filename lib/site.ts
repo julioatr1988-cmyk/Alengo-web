@@ -35,7 +35,7 @@ export const LOCATION_URL =
 
 export const site = {
   name: "ALEN GO",
-  domain: "https://alengoapp.com",
+  domain: "https://www.alengoapp.com",
   title: "ALEN GO | App de transporte puerta a puerta en Ecuador",
   description:
     "Descarga ALEN GO para reservar viajes, seleccionar tu asiento, gestionar encomiendas y viajar puerta a puerta. Aplicaciones disponibles para pasajeros y choferes.",
@@ -95,11 +95,19 @@ export const services = [
 ];
 
 export const routes = [
-  { from: "Santo Domingo", to: "Quito", price: "USD 17" },
+  {
+    from: "Santo Domingo",
+    to: "Quito",
+    price: "USD 17",
+    id: "santo-domingo-quito",
+    href: "/rutas/santo-domingo-quito"
+  },
   { from: "Santo Domingo", to: "Los Valles", price: "USD 22" },
   { from: "Santo Domingo", to: "Manta", price: "USD 25" },
   { from: "Santo Domingo", to: "Guayaquil", price: "USD 30" }
-];
+] as const;
+
+export const quitoRoute = routes[0];
 
 export const ROUTE_PRICING_NOTE =
   "Tarifas base. Determinados sectores, puntos de recogida o destinos pueden generar un recargo adicional. El valor correspondiente se mostrará antes de confirmar la reserva.";
@@ -117,7 +125,3 @@ export const contactItems = [
   { label: "Privacidad", value: PRIVACY_EMAIL, href: `mailto:${PRIVACY_EMAIL}` },
   { label: "Ubicación", value: site.location, href: LOCATION_URL }
 ];
-
-export function pageTitle(title: string) {
-  return title;
-}

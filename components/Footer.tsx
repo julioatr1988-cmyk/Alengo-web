@@ -12,6 +12,7 @@ export function Footer() {
             alt="ALEN GO"
             className="h-auto w-40"
             height={210}
+            sizes="160px"
             src="/assets/logo-horizontal-light.png"
             width={1503}
           />
@@ -39,6 +40,8 @@ export function Footer() {
               {contactItems.slice(0, 3).map((item) => (
                 <a
                   className="transition hover:text-white"
+                  data-contact-channel={item.label === "WhatsApp" ? "whatsapp" : item.label === "Soporte" ? "email" : undefined}
+                  data-contact-location="footer"
                   href={item.href}
                   key={item.label}
                   rel={item.href.startsWith("http") ? "noreferrer" : undefined}

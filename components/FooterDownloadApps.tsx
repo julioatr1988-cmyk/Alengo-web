@@ -2,10 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { AppDownloadButtons } from "@/components/AppDownloadButtons";
+import { quitoRoute } from "@/lib/site";
 
 export function FooterDownloadApps() {
   const pathname = usePathname();
-  const showDriverApp = pathname !== "/registroexitoso";
+  const showDriverApp = pathname !== "/registroexitoso" && pathname !== quitoRoute.href;
 
   return (
     <>

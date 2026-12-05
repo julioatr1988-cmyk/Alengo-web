@@ -4,6 +4,7 @@ import type {
   DownloadLocation
 } from "@/components/StoreDownloadLink";
 import { appDownloadLinks } from "@/lib/site";
+import type { CommercialRouteId } from "@/lib/analytics";
 
 type AppDownloadButtonsProps = {
   appType: DownloadAppType;
@@ -11,6 +12,7 @@ type AppDownloadButtonsProps = {
   tone?: "dark" | "light" | "outline" | "footer";
   compact?: boolean;
   className?: string;
+  routeId?: CommercialRouteId;
 };
 
 export function AppDownloadButtons({
@@ -18,7 +20,8 @@ export function AppDownloadButtons({
   location,
   tone = "dark",
   compact = false,
-  className = ""
+  className = "",
+  routeId
 }: AppDownloadButtonsProps) {
   const links = appDownloadLinks[appType];
   const appName = appType === "passenger" ? "ALEN GO para pasajeros" : "ALEN GO Chofer";
@@ -35,6 +38,7 @@ export function AppDownloadButtons({
         href={links.ios}
         location={location}
         platform="ios"
+        routeId={routeId}
         tone={tone}
       />
       <StoreDownloadLink
@@ -43,6 +47,7 @@ export function AppDownloadButtons({
         href={links.android}
         location={location}
         platform="android"
+        routeId={routeId}
         tone={tone}
       />
     </div>

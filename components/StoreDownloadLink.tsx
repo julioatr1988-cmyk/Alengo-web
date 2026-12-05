@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- Official store artwork must remain unmodified. */
+import { trackEvent, type CommercialRouteId } from "@/lib/analytics";
 
 export type DownloadAppType = "passenger" | "driver";
 export type DownloadPlatform = "android" | "ios";
@@ -8,6 +9,7 @@ export type DownloadLocation =
   | "hero"
   | "download_section"
   | "driver_cta"
+  | "route_page"
   | "footer";
 
 type StoreDownloadLinkProps = {
@@ -18,14 +20,8 @@ type StoreDownloadLinkProps = {
   tone?: "dark" | "light" | "outline" | "footer";
   compact?: boolean;
   className?: string;
+  routeId?: CommercialRouteId;
 };
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
 
 const storeArtwork = {
   android: {
@@ -51,7 +47,8 @@ export function StoreDownloadLink({
   href,
   tone = "dark",
   compact = false,
-  className = ""
+  className = "",
+  routeId
 }: StoreDownloadLinkProps) {
   const store = storeArtwork[platform];
   const appName = appType === "passenger" ? "ALEN GO" : "ALEN GO Chofer";
@@ -63,19 +60,12 @@ export function StoreDownloadLink({
   };
 
   function trackDownload() {
-    const parameters = {
+    trackEvent("download_app", {
       app_type: appType,
       platform,
-      location
-    };
-
-    if (typeof window.gtag === "function") {
-      window.gtag("event", "download_app", parameters);
-      return;
-    }
-
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "download_app", ...parameters });
+      location,
+      ...(routeId ? { route_id: routeId } : {})
+    });
   }
 
   return (

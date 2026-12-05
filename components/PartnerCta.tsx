@@ -41,6 +41,7 @@ export function PartnerCta() {
               />
               <ButtonLink
                 className="mt-4 w-full max-w-sm whitespace-nowrap"
+                contact={{ channel: "whatsapp", location: "driver_cta", appType: "driver" }}
                 href={DRIVER_WHATSAPP_URL}
                 icon={MessageCircle}
                 variant="primary"

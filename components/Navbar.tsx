@@ -24,6 +24,7 @@ export function Navbar() {
               alt="ALEN GO"
               className="h-auto w-36"
               height={210}
+              sizes="144px"
               priority
               src="/assets/logo-horizontal-light.png"
               width={1503}
@@ -52,6 +53,7 @@ export function Navbar() {
             alt="ALEN GO"
             className="h-auto w-36"
             height={210}
+            sizes="144px"
             priority
             src="/assets/logo-horizontal-light.png"
             width={1503}
