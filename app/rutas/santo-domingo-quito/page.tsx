@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeftRight, ChevronDown, MapPin, MessageCircle, ShieldCheck, Smartphone, TicketCheck } from "lucide-react";
+import { ArrowLeftRight, ChevronDown, MapPin, MessageCircle, ShieldCheck, Smartphone, TicketCheck } from "lucide-react";
 import { AppDownloadButtons } from "@/components/AppDownloadButtons";
-import { ButtonLink } from "@/components/ButtonLink";
 import { RouteView } from "@/components/CommercialAnalytics";
 import { JsonLd } from "@/components/JsonLd";
 import { canonicalUrl, pageMetadata } from "@/lib/seo";
@@ -126,7 +125,8 @@ export default function QuitoRoutePage() {
                 <span className="text-sm text-white/80">tarifa base por pasajero</span>
               </p>
               <p className="mt-2 text-sm leading-6 text-white/80">{ROUTE_PRICING_NOTE}</p>
-              <ButtonLink className="mt-5" href="#descargar-app" icon={ArrowDown}>Descargar app de pasajeros</ButtonLink>
+              <p className="mt-5 text-sm font-semibold">Descarga la app de pasajeros</p>
+              <AppDownloadButtons appType="passenger" className="mt-1" compact location="hero" routeId={quitoRoute.id} tone="outline" />
             </div>
           </div>
         </div>
