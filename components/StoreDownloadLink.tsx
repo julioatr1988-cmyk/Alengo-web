@@ -1,6 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- Official store artwork must remain unmodified. */
+import type { SyntheticEvent } from "react";
+import { passengerPlayHref } from "@/lib/campaign-tags";
 import { trackEvent, type CommercialRouteId } from "@/lib/analytics";
 
 export type DownloadAppType = "passenger" | "driver";
@@ -59,7 +61,14 @@ export function StoreDownloadLink({
     footer: "hover:bg-white/[0.08]"
   };
 
-  function trackDownload() {
+  function prepareLink(event: SyntheticEvent<HTMLAnchorElement>) {
+    if (routeId && appType === "passenger" && platform === "android") {
+      event.currentTarget.href = passengerPlayHref(href, window.location.href);
+    }
+  }
+
+  function trackDownload(event: SyntheticEvent<HTMLAnchorElement>) {
+    prepareLink(event);
     trackEvent("download_app", {
       app_type: appType,
       platform,
@@ -78,6 +87,8 @@ export function StoreDownloadLink({
       data-download-location={location}
       data-download-platform={platform}
       href={href}
+      onPointerDown={prepareLink}
+      onContextMenu={prepareLink}
       onClick={trackDownload}
       rel="noopener noreferrer"
       target="_blank"

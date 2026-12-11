@@ -116,7 +116,7 @@ export default function QuitoRoutePage() {
                 Reserva tu asiento desde la app ALEN GO y coordina la recogida y la llegada con compañías de transporte aliadas.
               </p>
             </div>
-            <div className="border-t border-white/20 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div id="descargar-app" className="scroll-mt-20 border-t border-white/20 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/80">
                 {quitoRoute.from} <ArrowLeftRight aria-label="en ambos sentidos" className="h-4 w-4 text-brand-orange" role="img" /> {quitoRoute.to}
               </p>
@@ -149,11 +149,11 @@ export default function QuitoRoutePage() {
         </div>
       </section>
 
-      <section aria-labelledby="descargar-app" className="scroll-mt-20 bg-brand-mist py-12 sm:py-16">
+      <section aria-labelledby="app-pasajeros" className="scroll-mt-20 bg-brand-mist py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-9 px-5 sm:px-6 md:grid-cols-2 lg:px-8">
           <div className="min-w-0">
             <Image alt="" className="rounded-lg" height={52} src="/assets/app-logo.png" unoptimized width={52} />
-            <h2 className="mt-4 scroll-mt-24 text-3xl font-black" id="descargar-app">ALEN GO para pasajeros</h2>
+            <h2 className="mt-4 scroll-mt-24 text-3xl font-black" id="app-pasajeros">ALEN GO para pasajeros</h2>
             <p className="mt-3 text-base leading-7 text-slate-700">Consulta los horarios de Santo Domingo a Quito o de Quito a Santo Domingo. Selecciona un asiento y reserva desde tu celular.</p>
             <AppDownloadButtons appType="passenger" className="mt-4" compact location="route_page" routeId={quitoRoute.id} tone="light" />
             <a

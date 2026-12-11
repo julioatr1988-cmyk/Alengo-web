@@ -12,6 +12,8 @@ Se mantiene un solo gtag y una configuración de G-FSPZN915CB. Los comandos temp
 
 ## Etiquetas comerciales de campaña
 
+En la ruta Quito–Santo Domingo, el enlace de la campaña de Navidad abre el precio y las tiendas. El clic en Google Play de esa campaña lleva las UTM comerciales admitidas en el parámetro `referrer`. Una instalación se comprueba en Play Console por su fuente cuando haya datos disponibles.
+
 La URL del navegador no se modifica. Para GA4 se construye una copia: origen y ruta pública conocida (o /404), más las UTM aprobadas. Se descartan el fragmento y los demás parámetros. La referencia se reduce al origen HTTP(S), conservando así un referido como https://chatgpt.com cuando el navegador lo proporciona. Una visita sin etiquetas no recibe UTM nuevas; una fuente sola no se convierte en tráfico pagado.
 
 El catálogo único está en [lib/campaign-tags.ts](../lib/campaign-tags.ts). Cada etiqueta debe coincidir con un valor aprobado, una sola vez; el medio debe corresponder a la fuente y el contenido y el ID a la campaña. Se ignoran valores libres, repetidos o no aprobados. No se incluyen utm_term ni IDs de clic (gclid, gbraid, wbraid, fbclid) en la copia: su forma no garantiza que sean comerciales. Esto no equivale a certificar atribución automática de Ads; validar el comportamiento de las integraciones de Google en la propiedad antes de usarlas.
@@ -20,6 +22,7 @@ El catálogo único está en [lib/campaign-tags.ts](../lib/campaign-tags.ts). Ca
 | --- | --- | --- | --- | --- |
 | Google Ads existente | google | cpc | pasajeros_sd_quito | ruta, precio o marca |
 | Otra campaña de Google | google | cpc | pasajeros_rutas_ec | ruta |
+| Meta Navidad, anuncios de pasajeros | meta | paid_social | navidad_asiento_verificacion | android o ios |
 | Facebook pagado | facebook | paid_social | pasajeros_rutas_ec | publicacion |
 | Instagram orgánico | instagram | social | descarga_pasajeros | historia |
 | Enlace de WhatsApp | whatsapp | messaging | descarga_pasajeros | mensaje |

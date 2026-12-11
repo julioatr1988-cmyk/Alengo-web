@@ -3,6 +3,7 @@ import { legalLinks, navItems, quitoRoute } from "@/lib/site";
 // Only publish reviewed, shared labels. Never register per-person identifiers.
 const sourceMedia: Readonly<Record<string, readonly string[]>> = {
   google: ["cpc", "paid_search", "organic", "referral"],
+  meta: ["paid_social"],
   facebook: ["paid_social", "social", "organic_social", "referral", "cpc"],
   instagram: ["paid_social", "social", "organic_social", "referral", "cpc"],
   whatsapp: ["messaging", "social", "referral"],
@@ -14,7 +15,10 @@ const sourceMedia: Readonly<Record<string, readonly string[]>> = {
 
 type Campaign = { id: string; content: readonly string[] };
 
+const christmasCampaign = "navidad_asiento_verificacion";
+
 const campaigns: Readonly<Record<string, Campaign>> = {
+  [christmasCampaign]: { id: "ag_navidad_pasajeros", content: ["android", "ios"] },
   pasajeros_sd_quito: { id: "ag_sd_quito", content: ["ruta", "precio", "marca"] },
   pasajeros_rutas_ec: { id: "ag_rutas_ec", content: ["ruta", "precio", "marca", "publicacion", "historia"] },
   descarga_pasajeros: { id: "ag_descarga", content: ["publicacion", "historia", "mensaje", "afiche", "cuna"] }
@@ -68,6 +72,22 @@ export function analyticsPageLocation(href: string) {
     if (match.content.includes(content)) output.searchParams.set("utm_content", content);
   }
   return output.href;
+}
+
+// Google Play accepts an encoded referrer. Only forward the reviewed passenger campaign.
+export function passengerPlayHref(storeHref: string, landingHref: string) {
+  const landing = new URL(analyticsPageLocation(landingHref));
+  const params = landing.searchParams;
+  if (
+    landing.pathname !== quitoRoute.href ||
+    params.get("utm_source") !== "meta" ||
+    params.get("utm_medium") !== "paid_social" ||
+    params.get("utm_campaign") !== christmasCampaign
+  ) return storeHref;
+
+  const listing = new URL(storeHref);
+  listing.searchParams.set("referrer", params.toString());
+  return listing.href;
 }
 
 export function analyticsPageReferrer(referrer: string) {
